@@ -124,7 +124,9 @@ The application works in a simple flow:
    - Suggestions section
 6. The user can copy the password using the **Copy** button.
 
-This process happens instantly in the browser.
+This process happens instantly in the browser. Password generation and shuffling use `crypto.getRandomValues()` with rejection sampling rather than `Math.random()`.
+
+**Security note:** The strength meter is a rule-based checklist, not a guarantee of resistance to cracking. Use long, unique passwords and a trusted password manager. Avoid storing generated passwords in application history.
 
 ---
 
@@ -249,14 +251,13 @@ git remote add origin https://github.com/pawan-kr-pandit/password-generator.git
 
 This project can be improved further by adding:
 
-- Password history section
 - Copy success toast notification
 - Advanced entropy calculation
 - Option to exclude similar characters like `O` and `0`
 - Option to exclude ambiguous symbols
 - Save theme preference in local storage
 - Multiple language support
-- Password breach check using an API
+- Privacy-preserving password breach check (never transmit full passwords)
 
 ---
 
@@ -268,4 +269,8 @@ This project can be improved further by adding:
 
 ---
 
-If you found this project useful, you can upload it to GitHub and include screenshots to make your repository look even better.
+If you found this project useful, consider giving it a star on GitHub.
+
+## License
+
+See [LICENSE](LICENSE).
