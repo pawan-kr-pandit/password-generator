@@ -106,16 +106,26 @@ function getSelectedSets() {
   ].filter(Boolean);
 }
 
+// Rejection sampling avoids modulo bias in cryptographic random integers.
+function secureRandomInt(max) {
+  const range = 2 ** 32;
+  const limit = range - (range % max);
+  const buffer = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buffer);
+  } while (buffer[0] >= limit);
+  return buffer[0] % max;
+}
+
 function randomChar(pool) {
-  const index = Math.floor(Math.random() * pool.length);
-  return pool[index];
+  return pool[secureRandomInt(pool.length)];
 }
 
 function shuffleText(value) {
   const chars = value.split("");
 
   for (let i = chars.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = secureRandomInt(i + 1);
     [chars[i], chars[j]] = [chars[j], chars[i]];
   }
 
