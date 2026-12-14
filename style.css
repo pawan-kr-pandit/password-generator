@@ -33,13 +33,13 @@ body {
   background: var(--bg);
   color: var(--text);
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 body::before,
 body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   width: 42vmax;
   height: 42vmax;
   border-radius: 50%;
@@ -64,7 +64,7 @@ body::after {
 }
 
 .container {
-  width: min(95vw, 520px);
+  width: min(calc(100vw - 28px), 520px);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -262,4 +262,13 @@ h3 {
   100% {
     transform: translate(-9vmax, -6vmax) scale(1.1);
   }
+}
+
+@media (max-width: 520px) {
+  .top-row, .input-wrap { flex-wrap: wrap; }
+  .input-wrap input { min-width: 0; flex-basis: 100%; }
+  .container { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
 }
